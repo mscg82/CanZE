@@ -315,11 +315,11 @@ public class Fields {
         // Temperature acts on how much each kWh counts: a warmer pack counts each kWh slightly less.
 
         double NOMINAL = 52.0;    // kWh, nominal pack capacity
-        double A = 1.08867;       // weight of each kWh of available energy at 0 degC
-        double B = -0.002089;     // change of that weight per degC
-        double C = -1.3300;       // kWh, energy offset
+        double A = 1.08883;       // weight of each kWh of available energy at 0 degC
+        double B = -0.002219;     // change of that weight per degC
+        double C = -1.2062;       // kWh, energy offset
 
-        double usable = NOMINAL * soh;                                    // soh as a fraction, e.g. 0.9456
+        double usable = NOMINAL * soh;                                    // soh as a fraction, e.g. 0.9446
         double soc = 100 * (energy * (A + B * temperature) + C) / usable;
 
         return Math.min(100.0, Math.max(0.0, soc));                       // clamp the result between 0% and 100%
